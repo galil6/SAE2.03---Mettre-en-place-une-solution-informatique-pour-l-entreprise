@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # --- SERVEUR 1 : La Base de Données (MySQL) ---
+  db:
+    image: mysql:8.0
+    container_name: portfolio_db_server
+    restart: always
+    environment:
+      MYSQL_DATABASE: portfolio_db
+      MYSQL_ROOT_PASSWORD: root_secure_password # À modifier selon vos besoins
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - portfolio_network
+
+  # --- SERVEUR 2 : Le Serveur HTTP (Flask) ---
+  web:
+    build: .
+    container_name: portfolio_web_server
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      # L'hôte de la base de données est le nom du service "db"
+      - DATABASE_URL=mysql+pymysql://root:root_secure_password@db/portfolio_db
+    depends_on:
+      - db
+    networks:
+      - portfolio_network
+
+# Configuration des volumes pour la persistance des données
+volumes:
+  mysql_data:
+
+    # Configuration du réseau conteneurisé privé
+networks:
+  portfolio_network:
+    driver: bridge

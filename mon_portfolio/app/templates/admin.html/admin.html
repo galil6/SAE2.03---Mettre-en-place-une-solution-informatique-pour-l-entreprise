@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <title>Admin - Ajouter Compétence</title>
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Ajouter une compétence</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Code (ex: RT1.01)</label>
+                        <input type="text" name="code" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nom de la compétence</label>
+                        <input type="text" name="nom" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ID du Bloc (S1=1, S2=2...)</label>
+                        <input type="number" name="bloc_id" class="form-control" value="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Enregistrer</button>
+                </form>
+                <hr>
+                <a href="{{ url_for('main.profile') }}" class="btn btn-link w-100">Retour au site</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

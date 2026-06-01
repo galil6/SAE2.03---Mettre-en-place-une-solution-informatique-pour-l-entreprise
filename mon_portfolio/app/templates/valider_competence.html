@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <title>Valider une compétence</title>
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+
+        <div class="card shadow mx-auto mb-5" style="max-width: 600px;">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Valider mes acquis</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.valider') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Sélectionner la compétence :</label>
+                        <select name="comp_id" class="form-select">
+                            {% for comp in competences %}
+                            <option value="{{ comp.id }}">{{ comp.code }} - {{ comp.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Niveau atteint :</label>
+                        <select name="niveau" class="form-select">
+                            <option value="non_acquis">🔴 Non acquis</option>
+                            <option value="en_cours">🟠 En cours d'acquisition</option>
+                            <option value="presque_acquis">🟡 Presque acquis</option>
+                            <option value="acquis">🟢 Acquis</option>
+                            <option value="expert">🔵 Expert</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Enregistrer la progression</button>
+                </form>
+                <div class="mt-3 text-center">
+                    <a href="{{ url_for('main.index') }}" class="text-muted">Retour au portfolio</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-success text-white fw-bold">Ajouter une nouvelle compétence</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.valider') }}" class="row g-3 align-items-end">
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold small">Code</label>
+                        <input type="text" name="code" class="form-control" placeholder="Ex: AC1101" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">Nom de la compétence</label>
+                        <input type="text" name="nom" class="form-control" placeholder="Description de l'AC" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small">Bloc associé (Parent)</label>
+                        <select name="bloc_id" class="form-select" required>
+                            <option value="">-- Choisir un bloc --</option>
+                            {% for bloc in blocs %}
+                            <option value="{{ bloc.id }}">{{ bloc.code }} - {{ bloc.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold small">Niveau initial</label>
+                        <select name="niveau" class="form-select" required>
+                            <option value="non_acquis">🔴 Non acquis</option>
+                            <option value="en_cours">🟠 En cours</option>
+                            <option value="presque_acquis">🟡 Presque</option>
+                            <option value="acquis">🟢 Acquis</option>
+                            <option value="expert">🔵 Expert</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-success w-100">Ajouter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h5 class="mb-3">Liste de mes compétences</h5>
+            <table class="table table-hover bg-white shadow-sm rounded">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th>Niveau</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comp in competences %}
+                    <tr>
+                        <td>{{ comp.code }}</td>
+                        <td>{{ comp.nom }}</td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ comp.niveau }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('main.supprimer_competence', id=comp.id) }}"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Supprimer cette compétence ?')">🗑️</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+
+</html>
